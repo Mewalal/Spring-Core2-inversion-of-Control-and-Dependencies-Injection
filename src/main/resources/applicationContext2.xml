@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<bean class="com.ApnaCampus.SpringCore2.Employee" id="emp" lazy-init="true">
+	<property name="name" value="Pradeep"></property>
+	<property name="age" value="25"></property>
+	<property name="address" ref="adr"></property>
+	</bean>
+	<bean class="com.ApnaCampus.SpringCore2.Address" id="adr" lazy-init="true">
+		<property name="city" value="Mumbai"></property>
+		<property name="state" value="maharastra"></property>
+		<property name="country" value="india"></property>
+	</bean>
+	
+	<bean class="com.ApnaCampus.SpringCore2.Student" id="stu" scope="prototype" >
+	
+		<property name="name"><value>Ram</value></property>
+		<property name="age"><value>25</value></property>
+		<property name="address"><ref bean="adr" /></property>
+		 
+		<property name="addresses">
+			<list>
+				<value>abc</value>
+				<value>mno</value>
+				<value>xyz</value>
+			</list>
+		</property>
+		
+		
+		<property name="addresses2"> 
+			<set>
+				<value>abc</value>
+				<value>mno</value>
+				<value>xyz</value>
+			</set>
+		</property>
+		<property name="map"> 
+			<map>
+				<entry key="001" value="ram"></entry>
+				<entry key="002" value="shyam"></entry>
+				<entry key="003" value="gita"></entry>
+			</map>
+		</property>
+		<property name="properties">
+			<props>
+			 	<prop key="abcd"></prop>
+			 	<prop key="wxyz"></prop>
+			</props>		
+		</property>
+	 
+	</bean>
+          
+</beans>
+  
